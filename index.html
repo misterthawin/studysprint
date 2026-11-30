@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111714" />
+    <meta
+      name="description"
+      content="A calm, private study planner with focus sessions, weekly insights, and offline support."
+    />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>StudySprint — make room to focus</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="wordmark" href="#main" aria-label="StudySprint home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>study<span class="wordmark-accent">sprint</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#planner">Planner</a>
+        <a href="#focus">Focus</a>
+        <a href="#insights">Insights</a>
+      </nav>
+      <button
+        class="icon-button theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light theme"
+        title="Toggle color theme"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="page-shell" id="main">
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow" id="today-label">YOUR STUDY SPACE</p>
+          <h1 id="welcome-title">Small steps. <span>Real progress.</span></h1>
+          <p class="welcome-copy">
+            Make a little space for what matters today.
+          </p>
+        </div>
+        <a class="text-link" href="#planner">
+          Plan your day <span aria-hidden="true">↘</span>
+        </a>
+      </section>
+
+      <section class="stats-grid" aria-label="Today's study summary">
+        <article class="stat-card">
+          <span class="stat-label">Open tasks</span>
+          <strong class="stat-value" id="stat-open">0</strong>
+          <span class="stat-detail">ready when you are</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Due today</span>
+          <strong class="stat-value" id="stat-due">0</strong>
+          <span class="stat-detail">one thing at a time</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Focus today</span>
+          <strong class="stat-value"><span id="stat-focus">0</span><small> min</small></strong>
+          <span class="stat-detail">time well spent</span>
+        </article>
+        <article class="stat-card stat-card-accent">
+          <span class="stat-label">Study streak</span>
+          <strong class="stat-value"><span id="stat-streak">0</span><small> days</small></strong>
+          <span class="stat-detail">showing up counts</span>
+        </article>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel planner-panel" id="planner" aria-labelledby="planner-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR PLAN</p>
+              <h2 id="planner-title">Study tasks</h2>
+            </div>
+            <span class="count-pill" id="task-count">0 tasks</span>
+          </div>
+
+          <form class="task-form" id="task-form">
+            <label class="sr-only" for="task-title">Task title</label>
+            <input
+              id="task-title"
+              name="title"
+              maxlength="120"
+              placeholder="What would you like to work on?"
+              autocomplete="off"
+              required
+            />
+            <div class="form-row">
+              <div class="form-field">
+                <label for="task-course">Course <span>(optional)</span></label>
+                <input
+                  id="task-course"
+                  name="course"
+                  maxlength="48"
+                  placeholder="e.g. Biology"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="form-field">
+                <label for="task-due">Due date <span>(optional)</span></label>
+                <input id="task-due" name="dueDate" type="date" />
+              </div>
+              <div class="form-field">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" name="priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-footer">
+              <p class="form-hint" id="task-error" aria-live="polite"></p>
+              <button class="button button-primary" type="submit">
+                <span aria-hidden="true">＋</span> Add task
+              </button>
+            </div>
+          </form>
+
+          <div class="task-toolbar">
+            <label class="search-field">
+              <span class="sr-only">Search tasks</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+              <input id="task-query" type="search" placeholder="Search tasks" />
+            </label>
+            <label class="sr-only" for="task-status">Show tasks</label>
+            <select class="filter-select" id="task-status">
+              <option value="open">To do</option>
+              <option value="done">Completed</option>
+              <option value="all">Everything</option>
+            </select>
+          </div>
+
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+          <div class="empty-state" id="task-empty">
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3>A fresh page</h3>
+            <p>Add a task above. Your plan stays on this device.</p>
+          </div>
+        </section>
+
+        <section class="panel focus-panel" id="focus" aria-labelledby="focus-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">A MOMENT FOR YOU</p>
+              <h2 id="focus-title">Focus timer</h2>
+            </div>
+            <span class="live-dot" aria-label="Timer is ready"></span>
+          </div>
+
+          <div class="timer-modes" role="group" aria-label="Focus session length">
+            <button class="mode-button is-selected" type="button" data-focus-minutes="25" aria-pressed="true">25 min</button>
+            <button class="mode-button" type="button" data-focus-minutes="50" aria-pressed="false">50 min</button>
+          </div>
+
+          <div class="timer-face" id="timer-face">
+            <span class="timer-kicker" id="focus-mode">FOCUS SESSION</span>
+            <span
+              class="timer-time"
+              id="focus-time"
+              role="timer"
+              aria-live="off"
+              aria-label="25 minutes remaining"
+            >25:00</span>
+            <span class="timer-caption" id="focus-message">One thing at a time.</span>
+          </div>
+
+          <div class="timer-actions">
+            <button class="button button-primary timer-start" id="focus-start" type="button">Start focus</button>
+            <button class="button button-quiet" id="focus-reset" type="button">Reset</button>
+          </div>
+          <p class="focus-note">A short break follows each completed focus session.</p>
+        </section>
+      </div>
+
+      <section class="panel insights-panel" id="insights" aria-labelledby="insights-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NOTICE YOUR PROGRESS</p>
+            <h2 id="insights-title">Focus over the last 7 days</h2>
+          </div>
+          <span class="weekly-total"><strong id="weekly-total">0</strong> min total</span>
+        </div>
+        <div class="weekly-chart" id="weekly-chart" role="img" aria-label="No focus sessions recorded in the last seven days yet."></div>
+      </section>
+
+      <section class="data-tools" aria-labelledby="data-title">
+        <div>
+          <p class="eyebrow">YOUR DATA, YOUR DEVICE</p>
+          <h2 id="data-title">Private by default.</h2>
+          <p>StudySprint stores tasks and sessions in this browser. Export a backup any time.</p>
+        </div>
+        <div class="data-actions">
+          <button class="button button-secondary" id="export-button" type="button">Export backup</button>
+          <label class="button button-secondary file-button" for="import-input">Import backup</label>
+          <input class="sr-only" id="import-input" type="file" accept="application/json,.json" />
+        </div>
+      </section>
+
+      <p class="app-error" id="app-error" role="alert" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark footer-mark" href="#main">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>study<span class="wordmark-accent">sprint</span></span>
+      </a>
+      <p>Make room to focus. Your study data stays yours.</p>
+      <span class="footer-version">A little progress, every day.</span>
+    </footer>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
